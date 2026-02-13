@@ -1,0 +1,3717 @@
+{
+  "info": {
+    "name": "Digital Force APIs",
+    "_postman_id": "df-apis-2026-02-10",
+    "description": "Complete Postman collection for Digital Force APIs. Auto-generated from all router files.\n\nBase URL: {{base_url}}\nAuth: Bearer token via {{access_token}} variable",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "project_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.add({",
+          "    key: 'X-Project-Id',",
+          "    value: pm.variables.get('project_id')",
+          "});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "description": "Authentication endpoints (no auth required)",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"firstname\": \"John\",\n  \"lastname\": \"Doe\",\n  \"utm_campaign\": \"\",\n  \"utm_source\": \"\",\n  \"utm_term\": \"\",\n  \"utm_medium\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Request OTP",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"is_resend\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/otp",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "otp"]
+            }
+          }
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"otp_code\": \"1234\",\n  \"request_token\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/otp/verify",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "otp", "verify"]
+            }
+          }
+        },
+        {
+          "name": "Google OAuth",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"\",\n  \"utm_source\": \"\",\n  \"utm_term\": \"\",\n  \"utm_medium\": \"\",\n  \"utm_campaign\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/google",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "google"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/token/refresh",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "token", "refresh"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"logout_all_devices\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "description": "User profile management (auth required)",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user/profile",
+              "host": ["{{base_url}}"],
+              "path": ["user", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/user/profile",
+              "host": ["{{base_url}}"],
+              "path": ["user", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Create Profile",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_type\": \"\",\n  \"company_size\": \"\",\n  \"department\": \"\",\n  \"designation\": \"\",\n  \"referral_source\": \"\",\n  \"role\": \"\",\n  \"assist_kiva\": \"\",\n  \"seo_tools\": \"\",\n  \"agent\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/user/profile",
+              "host": ["{{base_url}}"],
+              "path": ["user", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Coach Markers",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user/update-coach-markers",
+              "host": ["{{base_url}}"],
+              "path": ["user", "update-coach-markers"]
+            }
+          }
+        },
+        {
+          "name": "Update GA4 IDs",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ga4_client_id\": \"\",\n  \"ga4_session_id\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/user/me/ga4",
+              "host": ["{{base_url}}"],
+              "path": ["user", "me", "ga4"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Topics",
+      "description": "Topic management (auth required)",
+      "item": [
+        {
+          "name": "Add Topic",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"My Topic\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/topics",
+              "host": ["{{base_url}}"],
+              "path": ["topics"]
+            }
+          }
+        },
+        {
+          "name": "Edit Topic",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"Updated Topic\",\n  \"id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/topics",
+              "host": ["{{base_url}}"],
+              "path": ["topics"]
+            }
+          }
+        },
+        {
+          "name": "Delete Topic",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/topics/:id",
+              "host": ["{{base_url}}"],
+              "path": ["topics", ":id"],
+              "variable": [{ "key": "id", "value": "1" }]
+            }
+          }
+        },
+        {
+          "name": "Get Topics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/topics",
+              "host": ["{{base_url}}"],
+              "path": ["topics"]
+            }
+          }
+        },
+        {
+          "name": "Generate Topics (Onboarding)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/topics/onboarding/generate",
+              "host": ["{{base_url}}"],
+              "path": ["topics", "onboarding", "generate"]
+            }
+          }
+        },
+        {
+          "name": "Get Topics and Queries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/topics-and-queries",
+              "host": ["{{base_url}}"],
+              "path": ["topics-and-queries"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Queries",
+      "description": "Query management (auth required)",
+      "item": [
+        {
+          "name": "Get Query Citations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/queries/citations?date=&region=",
+              "host": ["{{base_url}}"],
+              "path": ["queries", "citations"],
+              "query": [
+                { "key": "date", "value": "", "description": "Optional date filter" },
+                { "key": "region", "value": "", "description": "Optional region filter" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export Query Citations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/queries/citations/export?format=csv&intent=&llm_provider=&topic=&date=&region[]=",
+              "host": ["{{base_url}}"],
+              "path": ["queries", "citations", "export"],
+              "query": [
+                { "key": "format", "value": "csv" },
+                { "key": "intent", "value": "" },
+                { "key": "llm_provider", "value": "" },
+                { "key": "topic", "value": "" },
+                { "key": "date", "value": "" },
+                { "key": "region[]", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Query Dates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/queries/dates",
+              "host": ["{{base_url}}"],
+              "path": ["queries", "dates"]
+            }
+          }
+        },
+        {
+          "name": "Get Modified Queries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/queries/modified?region=",
+              "host": ["{{base_url}}"],
+              "path": ["queries", "modified"],
+              "query": [{ "key": "region", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Add Queries",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queries\": [],\n  \"topic\": \"\",\n  \"intent\": \"\",\n  \"region\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/queries",
+              "host": ["{{base_url}}"],
+              "path": ["queries"]
+            }
+          }
+        },
+        {
+          "name": "Edit Query",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"updated query\",\n  \"query_id\": 1,\n  \"topic_id\": 1,\n  \"intent\": \"informational\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/queries",
+              "host": ["{{base_url}}"],
+              "path": ["queries"]
+            }
+          }
+        },
+        {
+          "name": "Bulk Delete Queries",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query_ids\": [1, 2, 3]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/queries/bulk",
+              "host": ["{{base_url}}"],
+              "path": ["queries", "bulk"]
+            }
+          }
+        },
+        {
+          "name": "Delete Query",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/queries/:query_id",
+              "host": ["{{base_url}}"],
+              "path": ["queries", ":query_id"],
+              "variable": [{ "key": "query_id", "value": "1" }]
+            }
+          }
+        },
+        {
+          "name": "Bulk Insert Queries",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queries\": [],\n  \"user_id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/queries/bulk-insert",
+              "host": ["{{base_url}}"],
+              "path": ["queries", "bulk-insert"]
+            }
+          }
+        },
+        {
+          "name": "Bulk Upload Queries (File)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/queries/bulk-upload",
+              "host": ["{{base_url}}"],
+              "path": ["queries", "bulk-upload"]
+            }
+          }
+        },
+        {
+          "name": "Generate More Queries",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"\",\n  \"generate_queries_count\": 10,\n  \"llm_context\": \"\",\n  \"regions\": [],\n  \"page_urls\": []\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/queries/generate-more",
+              "host": ["{{base_url}}"],
+              "path": ["queries", "generate-more"]
+            }
+          }
+        },
+        {
+          "name": "Generate Queries (Onboarding)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gsc_connected\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/queries/onboarding/generate",
+              "host": ["{{base_url}}"],
+              "path": ["queries", "onboarding", "generate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Query Citations",
+      "description": "Query citation endpoints (auth required)",
+      "item": [
+        {
+          "name": "Get Paginated Citations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/query-citations/?page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["query-citations", ""],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export Citations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/query-citations/export?format=csv&intent=&llm_provider=&topic=&date=&region[]=",
+              "host": ["{{base_url}}"],
+              "path": ["query-citations", "export"],
+              "query": [
+                { "key": "format", "value": "csv" },
+                { "key": "intent", "value": "" },
+                { "key": "llm_provider", "value": "" },
+                { "key": "topic", "value": "" },
+                { "key": "date", "value": "" },
+                { "key": "region[]", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Citation Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/query-citations/:citation_id?provider=&domain=",
+              "host": ["{{base_url}}"],
+              "path": ["query-citations", ":citation_id"],
+              "variable": [{ "key": "citation_id", "value": "" }],
+              "query": [
+                { "key": "provider", "value": "" },
+                { "key": "domain", "value": "" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "description": "Payment and subscription management (auth required)",
+      "item": [
+        {
+          "name": "List Subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments/subscriptions?project_id=&status=&page=1&per_page=20",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "subscriptions"],
+              "query": [
+                { "key": "project_id", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Current Subscription",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments/projects/:project_id/subscriptions/current",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "projects", ":project_id", "subscriptions", "current"],
+              "variable": [{ "key": "project_id", "value": "{{project_id}}" }]
+            }
+          }
+        },
+        {
+          "name": "Get Billing Overview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments/projects/:project_id/billing-overview",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "projects", ":project_id", "billing-overview"],
+              "variable": [{ "key": "project_id", "value": "{{project_id}}" }]
+            }
+          }
+        },
+        {
+          "name": "List Plans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "url": {
+              "raw": "{{base_url}}/payments/plans?active_only=true",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "plans"],
+              "query": [{ "key": "active_only", "value": "true" }]
+            }
+          }
+        },
+        {
+          "name": "Get All Plans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "url": {
+              "raw": "{{base_url}}/payments/allplans",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "allplans"]
+            }
+          }
+        },
+        {
+          "name": "Get Billing History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments/billing/history?project_id=&page=1&per_page=20",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "billing", "history"],
+              "query": [
+                { "key": "project_id", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Addons",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments/addons?is_active=true&addon_type=",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "addons"],
+              "query": [
+                { "key": "is_active", "value": "true" },
+                { "key": "addon_type", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Active Addons",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments/:project_id/active-addons",
+              "host": ["{{base_url}}"],
+              "path": ["payments", ":project_id", "active-addons"],
+              "variable": [{ "key": "project_id", "value": "{{project_id}}" }]
+            }
+          }
+        },
+        {
+          "name": "Create Checkout Session",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plan_id\": 1,\n  \"project_id\": 1,\n  \"success_url\": \"https://example.com/success\",\n  \"cancel_url\": \"https://example.com/cancel\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/payments/stripe/create_checkout_session",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "stripe", "create_checkout_session"]
+            }
+          }
+        },
+        {
+          "name": "Upgrade Subscription",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plan_id\": 1,\n  \"project_id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/payments/stripe/upgrade_subscription",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "stripe", "upgrade_subscription"]
+            }
+          }
+        },
+        {
+          "name": "Create Setup Intent",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plan_id\": 1,\n  \"project_id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/payments/stripe/create_setup_intent",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "stripe", "create_setup_intent"]
+            }
+          }
+        },
+        {
+          "name": "Create Customer Portal Session",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"return_url\": \"https://example.com/billing\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/payments/stripe/create_customer_portal_session",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "stripe", "create_customer_portal_session"]
+            }
+          }
+        },
+        {
+          "name": "Validate Coupon",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"coupon_code\": \"\",\n  \"plan_id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/payments/stripe/validate_coupon",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "stripe", "validate_coupon"]
+            }
+          }
+        },
+        {
+          "name": "Create Subscription with Payment Method",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payment_method_id\": \"\",\n  \"plan_id\": 1,\n  \"project_id\": 1,\n  \"coupon_code\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/payments/stripe/create_subscription_with_payment_method",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "stripe", "create_subscription_with_payment_method"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Webhooks",
+      "description": "Stripe webhook handling and invoice operations",
+      "item": [
+        {
+          "name": "Stripe Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "stripe-signature", "value": "", "type": "text" }
+            ],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/payments/webhook",
+              "host": ["{{base_url}}"],
+              "path": ["api", "payments", "webhook"]
+            }
+          }
+        },
+        {
+          "name": "Get Webhook Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "url": {
+              "raw": "{{base_url}}/api/payments/webhook-logs?limit=10&event_type=",
+              "host": ["{{base_url}}"],
+              "path": ["api", "payments", "webhook-logs"],
+              "query": [
+                { "key": "limit", "value": "10" },
+                { "key": "event_type", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Invoice Download URL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/payments/invoice/:invoice_id/download-url",
+              "host": ["{{base_url}}"],
+              "path": ["api", "payments", "invoice", ":invoice_id", "download-url"],
+              "variable": [{ "key": "invoice_id", "value": "" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Workflows",
+      "description": "Payment workflow operations (auth required)",
+      "item": [
+        {
+          "name": "Generate Invoice",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments/projects/:project_id/generate-invoice/:payment_id",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "projects", ":project_id", "generate-invoice", ":payment_id"],
+              "variable": [
+                { "key": "project_id", "value": "{{project_id}}" },
+                { "key": "payment_id", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Compare Plan",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments/projects/:project_id/compare-plan/:target_plan_id",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "projects", ":project_id", "compare-plan", ":target_plan_id"],
+              "variable": [
+                { "key": "project_id", "value": "{{project_id}}" },
+                { "key": "target_plan_id", "value": "" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "General",
+      "description": "General utility endpoints (mixed auth)",
+      "item": [
+        {
+          "name": "Flush Redis Cache",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "url": {
+              "raw": "{{base_url}}/redis/flushall",
+              "host": ["{{base_url}}"],
+              "path": ["redis", "flushall"]
+            }
+          }
+        },
+        {
+          "name": "Get Site Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/site-summary?date=",
+              "host": ["{{base_url}}"],
+              "path": ["site-summary"],
+              "query": [{ "key": "date", "value": "", "description": "Optional YYYY-MM-DD" }]
+            }
+          }
+        },
+        {
+          "name": "Industry Movement Analysis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/industry-movement?llm_provider=",
+              "host": ["{{base_url}}"],
+              "path": ["industry-movement"],
+              "query": [{ "key": "llm_provider", "value": "", "description": "openai, claude, gemini, perplexity" }]
+            }
+          }
+        },
+        {
+          "name": "Get App Settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "url": {
+              "raw": "{{base_url}}/settings",
+              "host": ["{{base_url}}"],
+              "path": ["settings"]
+            }
+          }
+        },
+        {
+          "name": "Status Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/status-check",
+              "host": ["{{base_url}}"],
+              "path": ["status-check"]
+            }
+          }
+        },
+        {
+          "name": "Citation Generation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "url": {
+              "raw": "{{base_url}}/citation-generation/:user_id/project/:user_site_id?date=",
+              "host": ["{{base_url}}"],
+              "path": ["citation-generation", ":user_id", "project", ":user_site_id"],
+              "variable": [
+                { "key": "user_id", "value": "" },
+                { "key": "user_site_id", "value": "" }
+              ],
+              "query": [{ "key": "date", "value": "", "description": "YYYY-MM-DD" }]
+            }
+          }
+        },
+        {
+          "name": "Analyze Radar Chart",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"radar_data\": {\n    \"categories\": [],\n    \"series\": []\n  },\n  \"target_domain\": \"\",\n  \"industry\": \"\",\n  \"context\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/analyze-radar-chart",
+              "host": ["{{base_url}}"],
+              "path": ["analyze-radar-chart"]
+            }
+          }
+        },
+        {
+          "name": "Analyze Performance Chart",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"performance_data\": {\n    \"your_data\": [],\n    \"competitor_data\": [],\n    \"chart_type\": \"\"\n  },\n  \"target_domain\": \"\",\n  \"metric_name\": \"Citation Score\",\n  \"time_period\": \"\",\n  \"context\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/analyze-performance-chart",
+              "host": ["{{base_url}}"],
+              "path": ["analyze-performance-chart"]
+            }
+          }
+        },
+        {
+          "name": "Get Unique Domains",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/unique-domains?intent=&llm_provider=&min_citations=1&limit=10&region[]=",
+              "host": ["{{base_url}}"],
+              "path": ["unique-domains"],
+              "query": [
+                { "key": "intent", "value": "" },
+                { "key": "llm_provider", "value": "" },
+                { "key": "min_citations", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "region[]", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retry Citation Generation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/retry-citation-generation",
+              "host": ["{{base_url}}"],
+              "path": ["retry-citation-generation"]
+            }
+          }
+        },
+        {
+          "name": "Generate Query Response",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query_id\": \"\",\n  \"llm\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/generate-query-response",
+              "host": ["{{base_url}}"],
+              "path": ["generate-query-response"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brand Guidelines",
+      "description": "Brand guidelines management (auth required)",
+      "item": [
+        {
+          "name": "Generate Brand Guidelines",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "source_url", "value": "", "type": "text" },
+                { "key": "source_file", "type": "file", "src": "" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/brand-guidelines/generate",
+              "host": ["{{base_url}}"],
+              "path": ["brand-guidelines", "generate"]
+            }
+          }
+        },
+        {
+          "name": "Update Brand Guidelines",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/brand-guidelines/",
+              "host": ["{{base_url}}"],
+              "path": ["brand-guidelines", ""]
+            }
+          }
+        },
+        {
+          "name": "Delete Brand Guidelines",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/brand-guidelines/",
+              "host": ["{{base_url}}"],
+              "path": ["brand-guidelines", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Brand Guidelines",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/brand-guidelines/",
+              "host": ["{{base_url}}"],
+              "path": ["brand-guidelines", ""]
+            }
+          }
+        },
+        {
+          "name": "Generate Tone",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/brand-guidelines/generate-tone/:selected_tone",
+              "host": ["{{base_url}}"],
+              "path": ["brand-guidelines", "generate-tone", ":selected_tone"],
+              "variable": [{ "key": "selected_tone", "value": "" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project Invitations",
+      "description": "Project invitation management (auth required)",
+      "item": [
+        {
+          "name": "Invite to Project",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"invitee@example.com\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/project-invitations/invite",
+              "host": ["{{base_url}}"],
+              "path": ["project-invitations", "invite"]
+            }
+          }
+        },
+        {
+          "name": "Accept Invitation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-invitations/accept/:token",
+              "host": ["{{base_url}}"],
+              "path": ["project-invitations", "accept", ":token"],
+              "variable": [{ "key": "token", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Reject Invitation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-invitations/reject/:token",
+              "host": ["{{base_url}}"],
+              "path": ["project-invitations", "reject", ":token"],
+              "variable": [{ "key": "token", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Get Project Members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-invitations/members",
+              "host": ["{{base_url}}"],
+              "path": ["project-invitations", "members"]
+            }
+          }
+        },
+        {
+          "name": "Remove Member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-invitations/members/:member_user_id",
+              "host": ["{{base_url}}"],
+              "path": ["project-invitations", "members", ":member_user_id"],
+              "variable": [{ "key": "member_user_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Cancel Invitation",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-invitations/invitations/:invitation_id",
+              "host": ["{{base_url}}"],
+              "path": ["project-invitations", "invitations", ":invitation_id"],
+              "variable": [{ "key": "invitation_id", "value": "" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Impersonation",
+      "description": "Impersonation session management (no auth)",
+      "item": [
+        {
+          "name": "Validate Impersonation Session",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/impersonate/validate-session",
+              "host": ["{{base_url}}"],
+              "path": ["impersonate", "validate-session"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Integrations",
+      "description": "API integration management (auth required)",
+      "item": [
+        {
+          "name": "Create Integration",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My Integration\",\n  \"key_level\": \"USER\",\n  \"project_id\": null,\n  \"rate_limit\": 100,\n  \"expiry\": null\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/integrations",
+              "host": ["{{base_url}}"],
+              "path": ["integrations"]
+            }
+          }
+        },
+        {
+          "name": "List Integrations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/integrations",
+              "host": ["{{base_url}}"],
+              "path": ["integrations"]
+            }
+          }
+        },
+        {
+          "name": "Get Integration",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/integrations/:integration_id",
+              "host": ["{{base_url}}"],
+              "path": ["integrations", ":integration_id"],
+              "variable": [{ "key": "integration_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Update Integration",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"is_active\": true,\n  \"rate_limit\": 200\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/integrations/:integration_id",
+              "host": ["{{base_url}}"],
+              "path": ["integrations", ":integration_id"],
+              "variable": [{ "key": "integration_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Delete Integration",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/integrations/:integration_id",
+              "host": ["{{base_url}}"],
+              "path": ["integrations", ":integration_id"],
+              "variable": [{ "key": "integration_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Regenerate API Key",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/integrations/:integration_id/regenerate",
+              "host": ["{{base_url}}"],
+              "path": ["integrations", ":integration_id", "regenerate"],
+              "variable": [{ "key": "integration_id", "value": "" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project Insights",
+      "description": "Project insights management (auth required)",
+      "item": [
+        {
+          "name": "Get Insights by Tab",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-insights/tabs/:tab?page=1&limit=20&date_filter=",
+              "host": ["{{base_url}}"],
+              "path": ["project-insights", "tabs", ":tab"],
+              "variable": [{ "key": "tab", "value": "new", "description": "new | insights | saved" }],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" },
+                { "key": "date_filter", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Insight",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-insights/:insight_id",
+              "host": ["{{base_url}}"],
+              "path": ["project-insights", ":insight_id"],
+              "variable": [{ "key": "insight_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Generate Insights",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-insights/generate?target_date=",
+              "host": ["{{base_url}}"],
+              "path": ["project-insights", "generate"],
+              "query": [{ "key": "target_date", "value": "", "description": "YYYY-MM-DD" }]
+            }
+          }
+        },
+        {
+          "name": "Toggle Saved",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_saved\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/project-insights/:insight_id/saved",
+              "host": ["{{base_url}}"],
+              "path": ["project-insights", ":insight_id", "saved"],
+              "variable": [{ "key": "insight_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Mark Insights Viewed",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-insights/viewed",
+              "host": ["{{base_url}}"],
+              "path": ["project-insights", "viewed"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Regions",
+      "description": "Region management (auth required)",
+      "item": [
+        {
+          "name": "Get Regions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/regions?us_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["regions"],
+              "query": [{ "key": "us_id", "value": "1" }]
+            }
+          }
+        },
+        {
+          "name": "Add Regions (Patch)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"regions\": [\"us\", \"uk\"],\n  \"us_id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/regions",
+              "host": ["{{base_url}}"],
+              "path": ["regions"]
+            }
+          }
+        },
+        {
+          "name": "Update Regions",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"regions\": [\"us\", \"uk\"],\n  \"us_id\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/regions",
+              "host": ["{{base_url}}"],
+              "path": ["regions"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "FreeFlow",
+      "description": "FreeFlow project creation (API key auth)",
+      "item": [
+        {
+          "name": "Create FreeFlow Project",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domain\": \"example.com\",\n  \"firstname\": \"John\",\n  \"lastname\": \"Doe\",\n  \"email\": \"john@example.com\",\n  \"mixpanel_id\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/freeflow/create-project",
+              "host": ["{{base_url}}"],
+              "path": ["freeflow", "create-project"]
+            }
+          }
+        },
+        {
+          "name": "Login User (Magic Link)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "url": {
+              "raw": "{{base_url}}/freeflow/login/:uid",
+              "host": ["{{base_url}}"],
+              "path": ["freeflow", "login", ":uid"],
+              "variable": [{ "key": "uid", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Verify User",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/freeflow/verify",
+              "host": ["{{base_url}}"],
+              "path": ["freeflow", "verify"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agents (OpenAI)",
+      "description": "OpenAI agent endpoints (auth required)",
+      "item": [
+        {
+          "name": "Get Keywords",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keyword\": \"\",\n  \"user_selected_keyword_id\": 1,\n  \"language\": \"en\",\n  \"region\": \"us\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/agents/getKeywords",
+              "host": ["{{base_url}}"],
+              "path": ["agents", "getKeywords"]
+            }
+          }
+        },
+        {
+          "name": "Get Website Links",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keyword\": \"\",\n  \"user_selected_keyword_id\": 1,\n  \"language\": \"en\",\n  \"region\": \"us\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/agents/getWebsiteLinks",
+              "host": ["{{base_url}}"],
+              "path": ["agents", "getWebsiteLinks"]
+            }
+          }
+        },
+        {
+          "name": "Create Image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/agents/createImage",
+              "host": ["{{base_url}}"],
+              "path": ["agents", "createImage"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "QuickWin",
+      "description": "Kiva QuickWin keyword data (auth required)",
+      "item": [
+        {
+          "name": "Generate Keyword Data",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domains\": [\"example.com\"],\n  \"region\": \"us\",\n  \"search_engine\": \"google\",\n  \"primary_domain\": \"example.com\",\n  \"deep_industry\": null,\n  \"pagination\": true,\n  \"page\": 1,\n  \"page_size\": 100\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kiva/quickwin/keyword-data",
+              "host": ["{{base_url}}"],
+              "path": ["kiva", "quickwin", "keyword-data"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SuperAgent QuickWins",
+      "description": "SuperAgent quickwin analysis (auth required)",
+      "item": [
+        {
+          "name": "Get Explicit QuickWins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/superagent/explicit-quickwins?page=1&page_size=10&topics=&llms=&search=&region=",
+              "host": ["{{base_url}}"],
+              "path": ["superagent", "explicit-quickwins"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "page_size", "value": "10" },
+                { "key": "topics", "value": "" },
+                { "key": "llms", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "region", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Download Explicit QuickWins (CSV)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/superagent/explicit-quickwins/download?topics=&llms=&search=&region=",
+              "host": ["{{base_url}}"],
+              "path": ["superagent", "explicit-quickwins", "download"],
+              "query": [
+                { "key": "topics", "value": "" },
+                { "key": "llms", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "region", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Implicit QuickWins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/superagent/implicit-quickwins?page=1&page_size=10&topics=&llms=&search=&region=",
+              "host": ["{{base_url}}"],
+              "path": ["superagent", "implicit-quickwins"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "page_size", "value": "10" },
+                { "key": "topics", "value": "" },
+                { "key": "llms", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "region", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Download Implicit QuickWins (CSV)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/superagent/implicit-quickwins/download?topics=&llms=&search=&region=",
+              "host": ["{{base_url}}"],
+              "path": ["superagent", "implicit-quickwins", "download"],
+              "query": [
+                { "key": "topics", "value": "" },
+                { "key": "llms", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "region", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Outreach Emails",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/superagent/outreach-emails?domain=&url=",
+              "host": ["{{base_url}}"],
+              "path": ["superagent", "outreach-emails"],
+              "query": [
+                { "key": "domain", "value": "" },
+                { "key": "url", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Combined Analysis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/superagent/combined-analysis",
+              "host": ["{{base_url}}"],
+              "path": ["superagent", "combined-analysis"]
+            }
+          }
+        },
+        {
+          "name": "Generate Email Template",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domain\": \"\",\n  \"citation\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/superagent/generate-email-template",
+              "host": ["{{base_url}}"],
+              "path": ["superagent", "generate-email-template"]
+            }
+          }
+        },
+        {
+          "name": "Avail Explicit QuickWin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suggested_title\": \"\",\n  \"suggested_keyword\": \"\",\n  \"region\": \"us\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/superagent/avail-explicit-quickwins",
+              "host": ["{{base_url}}"],
+              "path": ["superagent", "avail-explicit-quickwins"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kiva AI Detection",
+      "description": "AI content detection and humanization (auth required)",
+      "item": [
+        {
+          "name": "Scan Content",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suggested_keyword_id\": 1,\n  \"llm_model\": \"\",\n  \"version\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kiva/ai-detection/scan",
+              "host": ["{{base_url}}"],
+              "path": ["kiva", "ai-detection", "scan"]
+            }
+          }
+        },
+        {
+          "name": "Humanize Content",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suggested_keyword_id\": 1,\n  \"llm_model\": \"\",\n  \"version\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kiva/ai-detection/humanize",
+              "host": ["{{base_url}}"],
+              "path": ["kiva", "ai-detection", "humanize"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project Analytics",
+      "description": "Project analytics and monitoring (auth required)",
+      "item": [
+        {
+          "name": "Get Overview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-analytics/overview?start_date=&end_date=",
+              "host": ["{{base_url}}"],
+              "path": ["project-analytics", "overview"],
+              "query": [
+                { "key": "start_date", "value": "" },
+                { "key": "end_date", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Monitoring",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-analytics/monitoring?start_date=&end_date=",
+              "host": ["{{base_url}}"],
+              "path": ["project-analytics", "monitoring"],
+              "query": [
+                { "key": "start_date", "value": "" },
+                { "key": "end_date", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Performance Differences Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-analytics/monitoring/performance-differences/detail?date=&region=&change_type=positive&type=explicit",
+              "host": ["{{base_url}}"],
+              "path": ["project-analytics", "monitoring", "performance-differences", "detail"],
+              "query": [
+                { "key": "date", "value": "" },
+                { "key": "region", "value": "" },
+                { "key": "change_type", "value": "positive" },
+                { "key": "type", "value": "explicit" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export Performance Differences (CSV)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-analytics/monitoring/performance-differences/detail/export/csv?date=&region=&project_id=1&type=explicit",
+              "host": ["{{base_url}}"],
+              "path": ["project-analytics", "monitoring", "performance-differences", "detail", "export", "csv"],
+              "query": [
+                { "key": "date", "value": "" },
+                { "key": "region", "value": "" },
+                { "key": "project_id", "value": "1" },
+                { "key": "type", "value": "explicit" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Aggregated Site Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project-analytics/site-summary/aggregated?domain=&region=&providers=&date=",
+              "host": ["{{base_url}}"],
+              "path": ["project-analytics", "site-summary", "aggregated"],
+              "query": [
+                { "key": "domain", "value": "" },
+                { "key": "region", "value": "" },
+                { "key": "providers", "value": "" },
+                { "key": "date", "value": "" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bot Analytics",
+      "description": "Bot analytics endpoints",
+      "item": [
+        {
+          "name": "Verify API Key",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-API-Key", "value": "", "type": "text" }
+            ],
+            "auth": { "type": "noauth" },
+            "url": {
+              "raw": "{{base_url}}/bot-analytics/verify",
+              "host": ["{{base_url}}"],
+              "path": ["bot-analytics", "verify"]
+            }
+          }
+        },
+        {
+          "name": "Generate API Key",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/bot-analytics/generate-key?project_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["bot-analytics", "generate-key"],
+              "query": [{ "key": "project_id", "value": "1" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Opportunities Stats",
+      "description": "Opportunity statistics (auth required)",
+      "item": [
+        {
+          "name": "Get Opportunity Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opportunity-stats?start_date=&end_date=&region=&llms=",
+              "host": ["{{base_url}}"],
+              "path": ["opportunity-stats"],
+              "query": [
+                { "key": "start_date", "value": "" },
+                { "key": "end_date", "value": "" },
+                { "key": "region", "value": "" },
+                { "key": "llms", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Opportunity Stats Queries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opportunity-stats/queries?start_date=&end_date=&region=&limit=10&llms=",
+              "host": ["{{base_url}}"],
+              "path": ["opportunity-stats", "queries"],
+              "query": [
+                { "key": "start_date", "value": "" },
+                { "key": "end_date", "value": "" },
+                { "key": "region", "value": "" },
+                { "key": "limit", "value": "10" },
+                { "key": "llms", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Query Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opportunity-stats/query-detail?query_mongo_id=",
+              "host": ["{{base_url}}"],
+              "path": ["opportunity-stats", "query-detail"],
+              "query": [{ "key": "query_mongo_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Get Chart LLM Analysis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opportunity-stats/chart-llm-analysis?start_date=&end_date=&region=&llms=",
+              "host": ["{{base_url}}"],
+              "path": ["opportunity-stats", "chart-llm-analysis"],
+              "query": [
+                { "key": "start_date", "value": "" },
+                { "key": "end_date", "value": "" },
+                { "key": "region", "value": "" },
+                { "key": "llms", "value": "" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Performance History",
+      "description": "Performance history tracking (auth required)",
+      "item": [
+        {
+          "name": "Get Top Cards Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/performance-history/top-cards-data?start_date=&end_date=&region=&competitor=&llms=",
+              "host": ["{{base_url}}"],
+              "path": ["performance-history", "top-cards-data"],
+              "query": [
+                { "key": "start_date", "value": "" },
+                { "key": "end_date", "value": "" },
+                { "key": "region", "value": "" },
+                { "key": "competitor", "value": "" },
+                { "key": "llms", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export Performance History (Excel)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/performance-history/export?start_date=&end_date=&region=&competitor=&llms=",
+              "host": ["{{base_url}}"],
+              "path": ["performance-history", "export"],
+              "query": [
+                { "key": "start_date", "value": "" },
+                { "key": "end_date", "value": "" },
+                { "key": "region", "value": "" },
+                { "key": "competitor", "value": "" },
+                { "key": "llms", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Performance History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/performance-history?start_date=&end_date=&region=&competitor=&limit=20&page=1&topic=&intent=&mention_type=&sentiment=&search_query=&llms=",
+              "host": ["{{base_url}}"],
+              "path": ["performance-history"],
+              "query": [
+                { "key": "start_date", "value": "" },
+                { "key": "end_date", "value": "" },
+                { "key": "region", "value": "" },
+                { "key": "competitor", "value": "" },
+                { "key": "limit", "value": "20" },
+                { "key": "page", "value": "1" },
+                { "key": "topic", "value": "" },
+                { "key": "intent", "value": "" },
+                { "key": "mention_type", "value": "" },
+                { "key": "sentiment", "value": "" },
+                { "key": "search_query", "value": "" },
+                { "key": "llms", "value": "" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "GCS (Google Search Console)",
+      "description": "Google Search Console integration (auth required)",
+      "item": [
+        {
+          "name": "Get Auth URL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/auth_url/?redirect_path=",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "auth_url", ""],
+              "query": [{ "key": "redirect_path", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "OAuth Callback",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/callback/",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "callback", ""]
+            }
+          }
+        },
+        {
+          "name": "Kiva Chat - Get Auth URL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/kiva-chat/auth_url/?request_from=chat",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "kiva-chat", "auth_url", ""],
+              "query": [{ "key": "request_from", "value": "chat" }]
+            }
+          }
+        },
+        {
+          "name": "Kiva Chat - OAuth Callback",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/kiva-chat/callback/",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "kiva-chat", "callback", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Search Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/search_analytics/?site_url=&region=&workspace_id=1&date_range=30days&keyword=&language=en",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "search_analytics", ""],
+              "query": [
+                { "key": "site_url", "value": "" },
+                { "key": "region", "value": "" },
+                { "key": "workspace_id", "value": "1" },
+                { "key": "date_range", "value": "30days" },
+                { "key": "keyword", "value": "" },
+                { "key": "language", "value": "en" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Check Auth",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/check_auth/?sync_gsc=false",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "check_auth", ""],
+              "query": [{ "key": "sync_gsc", "value": "false" }]
+            }
+          }
+        },
+        {
+          "name": "Logout GSC",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/logout/?user_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "logout", ""],
+              "query": [{ "key": "user_id", "value": "1" }]
+            }
+          }
+        },
+        {
+          "name": "Get Page Level Data",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"site_url\": \"\",\n  \"site_url_id\": 1,\n  \"region\": \"us\",\n  \"workspace_id\": 1,\n  \"date_range\": \"30days\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/page-level/data?page=1&limit=1000",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "page-level", "data"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "1000" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Submit Page Level Data",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selected_keywords\": [],\n  \"site_url\": \"\",\n  \"site_url_id\": 1,\n  \"region\": \"us\",\n  \"workspace_id\": 1,\n  \"date_range\": \"30days\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/page-level/data/submit",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "page-level", "data", "submit"]
+            }
+          }
+        },
+        {
+          "name": "Secondary Crawler",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suggested_keyword_id\": 1,\n  \"internal_url\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/secondary_crawler",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "secondary_crawler"]
+            }
+          }
+        },
+        {
+          "name": "Get Crawler Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/crawler_data/?suggested_keyword_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "crawler_data", ""],
+              "query": [{ "key": "suggested_keyword_id", "value": "1" }]
+            }
+          }
+        },
+        {
+          "name": "Get Task Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/get_task_status/:suggested_keyword_id",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "get_task_status", ":suggested_keyword_id"],
+              "variable": [{ "key": "suggested_keyword_id", "value": "1" }]
+            }
+          }
+        },
+        {
+          "name": "Make Primary Page",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keyword\": \"\",\n  \"target_page_url\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/make-primary-page",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "make-primary-page"]
+            }
+          }
+        },
+        {
+          "name": "Get GSC Properties",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/properties/",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "properties", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Property Selection",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selected_property_ids\": [1, 2]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/properties/select",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "properties", "select"]
+            }
+          }
+        },
+        {
+          "name": "Complete Property Setup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selected_property_ids\": [1, 2]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/properties/complete-setup",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "properties", "complete-setup"]
+            }
+          }
+        },
+        {
+          "name": "Get Property Management Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/properties/management",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "properties", "management"]
+            }
+          }
+        },
+        {
+          "name": "Get Top Pages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/get_pages?topic=&region=",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "get_pages"],
+              "query": [
+                { "key": "topic", "value": "" },
+                { "key": "region", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Validate Custom URL",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"custom_urls\": [\"https://example.com/page\"],\n  \"region\": \"us\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kw-analyzer/gsc/custom_url",
+              "host": ["{{base_url}}"],
+              "path": ["kw-analyzer", "gsc", "custom_url"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Locations",
+      "description": "Location and language data (auth required)",
+      "item": [
+        {
+          "name": "Get Locations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/locations/?country_code=&is_country=&search=&language_code=",
+              "host": ["{{base_url}}"],
+              "path": ["locations", ""],
+              "query": [
+                { "key": "country_code", "value": "" },
+                { "key": "is_country", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "language_code", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Languages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/locations/languages",
+              "host": ["{{base_url}}"],
+              "path": ["locations", "languages"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kiva",
+      "description": "Kiva keyword analysis platform (auth required)",
+      "item": [
+        {
+          "name": "Keyword Analysis",
+          "item": [
+            {
+              "name": "Submit Keyword",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/keyword",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "keyword"]
+                }
+              }
+            },
+            {
+              "name": "Check User Can View Report",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id/check",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id", "check"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Save Proceed Keywords",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword"]
+                }
+              }
+            },
+            {
+              "name": "Get Keyword Stats",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:keyword/:region/keyword-stats",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":keyword", ":region", "keyword-stats"],
+                  "variable": [
+                    { "key": "keyword", "value": "" },
+                    { "key": "region", "value": "us" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get Suggested Keyword",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get LLM Queries",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id/llm-queries/:generate/:model?load_more=False",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id", "llm-queries", ":generate", ":model"],
+                  "variable": [
+                    { "key": "suggested_keyword_id", "value": "" },
+                    { "key": "generate", "value": "true" },
+                    { "key": "model", "value": "" }
+                  ],
+                  "query": [{ "key": "load_more", "value": "False" }]
+                }
+              }
+            },
+            {
+              "name": "Get Pattern Analysis",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id/pattern-analysis/:generate/:model?load_more=false",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id", "pattern-analysis", ":generate", ":model"],
+                  "variable": [
+                    { "key": "suggested_keyword_id", "value": "" },
+                    { "key": "generate", "value": "true" },
+                    { "key": "model", "value": "" }
+                  ],
+                  "query": [{ "key": "load_more", "value": "false" }]
+                }
+              }
+            },
+            {
+              "name": "Get Community Data",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id/community-data",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id", "community-data"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get User Intent",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id/user-intent?load_more=false",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id", "user-intent"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }],
+                  "query": [{ "key": "load_more", "value": "false" }]
+                }
+              }
+            },
+            {
+              "name": "Get Intent Distribution",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id/intent-distribution?load_more=false",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id", "intent-distribution"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }],
+                  "query": [{ "key": "load_more", "value": "false" }]
+                }
+              }
+            },
+            {
+              "name": "Get Share of Voice",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id/share-of-voice",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id", "share-of-voice"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get PAA and SERP Data",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id/paa-and-serp-data",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id", "paa-and-serp-data"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get Related Keywords",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id/related-keywords",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id", "related-keywords"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Fetch SERP Data",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/fetch_serp_data/:suggested_keyword_id",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "fetch_serp_data", ":suggested_keyword_id"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get Knowledge Base",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/:suggested_keyword_id/knowledge-base",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", ":suggested_keyword_id", "knowledge-base"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get LLM Text and Entity Extraction",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/:suggested_keyword_id/llm-txt-and-entity",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", ":suggested_keyword_id", "llm-txt-and-entity"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Content",
+          "item": [
+            {
+              "name": "Get Generated Outlines",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id/generated-outlines",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id", "generated-outlines"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get Generated Content",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/suggested_keyword/:suggested_keyword_id/generated-content?version=",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "suggested_keyword", ":suggested_keyword_id", "generated-content"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }],
+                  "query": [{ "key": "version", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Update Outline",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/outline/:suggested_keyword_id/update",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "outline", ":suggested_keyword_id", "update"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Update Content",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"html_content\": \"\",\n  \"llm_model\": \"\",\n  \"version\": 1\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/update-content/:suggested_keyword_id",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "update-content", ":suggested_keyword_id"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Improve Text",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/improve_text",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "improve_text"]
+                }
+              }
+            },
+            {
+              "name": "Get Content Update Details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/content-update-details/:suggested_keyword_id",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "content-update-details", ":suggested_keyword_id"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get URL Content",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/url-content?url=",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "url-content"],
+                  "query": [{ "key": "url", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get SERP Word Count",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/serp-word-count?url=",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "serp-word-count"],
+                  "query": [{ "key": "url", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Submit Feedback",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rating\": 5,\n  \"feedback\": \"\",\n  \"outline_id\": \"\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/submit-feedback/:suggested_keyword_id",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "submit-feedback", ":suggested_keyword_id"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Feedback",
+          "item": [
+            {
+              "name": "Get Feedbacks",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/feedback",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "feedback"]
+                }
+              }
+            },
+            {
+              "name": "Generate Feedback",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/feedback/generate",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "feedback", "generate"]
+                }
+              }
+            },
+            {
+              "name": "Submit Feedback",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/feedback/submit",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "feedback", "submit"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Keyword Tracking",
+          "item": [
+            {
+              "name": "Get Keyword Tracker Report",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/keyword-tracker/:suggested_keyword_id?schedule_id=1",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "keyword-tracker", ":suggested_keyword_id"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }],
+                  "query": [{ "key": "schedule_id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "Schedule Keywords",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/scheduled-keywords",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "scheduled-keywords"]
+                }
+              }
+            },
+            {
+              "name": "Remove Scheduled Keyword",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/remove-scheduled-keyword/:schedule_id",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "remove-scheduled-keyword", ":schedule_id"],
+                  "variable": [{ "key": "schedule_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get Scheduled Keywords",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/scheduled-keywords?report_type=",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "scheduled-keywords"],
+                  "query": [{ "key": "report_type", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get Scheduled Keywords Report",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/report/scheduled-keywords/:schedule_id",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "report", "scheduled-keywords", ":schedule_id"],
+                  "variable": [{ "key": "schedule_id", "value": "" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reports",
+          "item": [
+            {
+              "name": "Get Keyword Analyzer Report",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/report/keyword-analyzer?workspace_id=&page=1&page_size=10&sort_by=created_at&sort_order=desc&type=&user_ids=&start_date=&end_date=",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "report", "keyword-analyzer"],
+                  "query": [
+                    { "key": "workspace_id", "value": "" },
+                    { "key": "page", "value": "1" },
+                    { "key": "page_size", "value": "10" },
+                    { "key": "sort_by", "value": "created_at" },
+                    { "key": "sort_order", "value": "desc" },
+                    { "key": "type", "value": "" },
+                    { "key": "user_ids", "value": "" },
+                    { "key": "start_date", "value": "" },
+                    { "key": "end_date", "value": "" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get SERP Intent Distribution",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/report/intent-distribution/:suggested_keyword_id",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "report", "intent-distribution", ":suggested_keyword_id"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get Monthly Searches",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/report/keyword-monthly-searches/:suggested_keyword_id",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "report", "keyword-monthly-searches", ":suggested_keyword_id"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get LSI and PAA",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/report/selected-lsi-and-ppa/:suggested_keyword_id",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "report", "selected-lsi-and-ppa", ":suggested_keyword_id"],
+                  "variable": [{ "key": "suggested_keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get Perplexity User Intent",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/report/keyword-user-intent/:keyword_id",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "report", "keyword-user-intent", ":keyword_id"],
+                  "variable": [{ "key": "keyword_id", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get Input Data History",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/get-input-data-history?history_type=&suggested_keyword_id=",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "get-input-data-history"],
+                  "query": [
+                    { "key": "history_type", "value": "" },
+                    { "key": "suggested_keyword_id", "value": "" }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "WordPress",
+          "item": [
+            {
+              "name": "Store WordPress Credentials",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/wordpress/credentials",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "wordpress", "credentials"]
+                }
+              }
+            },
+            {
+              "name": "Update WordPress Credentials",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/wordpress/credentials/:site_url",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "wordpress", "credentials", ":site_url"],
+                  "variable": [{ "key": "site_url", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Get WordPress Credentials",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/wordpress/credentials",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "wordpress", "credentials"]
+                }
+              }
+            },
+            {
+              "name": "Delete WordPress Credentials",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/wordpress/credentials/:site_url",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "wordpress", "credentials", ":site_url"],
+                  "variable": [{ "key": "site_url", "value": "" }]
+                }
+              }
+            },
+            {
+              "name": "Create WordPress Draft",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{base_url}}/kiva/wordpress/draft",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "wordpress", "draft"]
+                }
+              }
+            },
+            {
+              "name": "Check WordPress Credentials",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/kiva/wordpress/credentials/check",
+                  "host": ["{{base_url}}"],
+                  "path": ["kiva", "wordpress", "credentials", "check"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Kiva Guide Status",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_kiva_guide_shown\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/kiva/users/:user_id/update-guide-status",
+              "host": ["{{base_url}}"],
+              "path": ["kiva", "users", ":user_id", "update-guide-status"],
+              "variable": [{ "key": "user_id", "value": "{{user_id}}" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "OPTA (OnPage Technical Audit)",
+      "description": "OPTA technical audit endpoints (auth required)",
+      "item": [
+        {
+          "name": "Create Analysis",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"keyword\": \"example keyword\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/opta/",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Reports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opta/reports?page=1&per_page=10&search=&status_filter=&type_filter=",
+              "host": ["{{base_url}}"],
+              "path": ["opta", "reports"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "10" },
+                { "key": "search", "value": "" },
+                { "key": "status_filter", "value": "" },
+                { "key": "type_filter", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Analysis Progress",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/progress",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "progress"],
+              "variable": [{ "key": "analysis_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Get Comprehensive Overview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/overview?limit=10&order=desc",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "overview"],
+              "variable": [{ "key": "analysis_id", "value": "" }],
+              "query": [
+                { "key": "limit", "value": "10" },
+                { "key": "order", "value": "desc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Agent Overview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/agents",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "agents"],
+              "variable": [{ "key": "analysis_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Get Agent Detail Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/agent/:agent_code",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "agent", ":agent_code"],
+              "variable": [
+                { "key": "analysis_id", "value": "" },
+                { "key": "agent_code", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Page Overview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/pages",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "pages"],
+              "variable": [{ "key": "analysis_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Get URL Detail Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/url?url=&severity=&agent_code=&status=&page=1&page_size=25",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "url"],
+              "variable": [{ "key": "analysis_id", "value": "" }],
+              "query": [
+                { "key": "url", "value": "" },
+                { "key": "severity", "value": "" },
+                { "key": "agent_code", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "page_size", "value": "25" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Validation Check Detail",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analysis_id\": 1,\n  \"url\": \"\",\n  \"check_name\": \"\",\n  \"agent_code\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/validation-check-detail",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "validation-check-detail"],
+              "variable": [{ "key": "analysis_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Get Keyword Extraction Data",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analysis_id\": 1,\n  \"url\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/keyword-extraction-data",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "keyword-extraction-data"],
+              "variable": [{ "key": "analysis_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Get CrUX Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/crux?url=&refresh=false",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "crux"],
+              "variable": [{ "key": "analysis_id", "value": "" }],
+              "query": [
+                { "key": "url", "value": "" },
+                { "key": "refresh", "value": "false" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Validation Checks Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/factors?severity=&agent_code=&page=1&page_size=25",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "factors"],
+              "variable": [{ "key": "analysis_id", "value": "" }],
+              "query": [
+                { "key": "severity", "value": "" },
+                { "key": "agent_code", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "page_size", "value": "25" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Analysis",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id"],
+              "variable": [{ "key": "analysis_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Recrawl Analysis",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/recrawl",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "recrawl"],
+              "variable": [{ "key": "analysis_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Rerun Agent",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"\",\n  \"agent_code\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/rerun-agent",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "rerun-agent"],
+              "variable": [{ "key": "analysis_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Get Factor Data",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analysis_id\": 1,\n  \"url\": \"\",\n  \"agent_code\": \"\",\n  \"factor_name\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/opta/:analysis_id/factordata",
+              "host": ["{{base_url}}"],
+              "path": ["opta", ":analysis_id", "factordata"],
+              "variable": [{ "key": "analysis_id", "value": "" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SerpStat",
+      "description": "SerpStat keyword research (no auth)",
+      "item": [
+        {
+          "name": "Get Keywords",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": { "type": "noauth" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keyword\": \"\",\n  \"se\": \"g_us\",\n  \"minus_keywords\": [],\n  \"with_intents\": true,\n  \"filters\": {},\n  \"sort\": {},\n  \"page\": 1,\n  \"size\": 100\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/serpstat/keywords",
+              "host": ["{{base_url}}"],
+              "path": ["serpstat", "keywords"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Claude Chat",
+      "description": "Claude AI chat endpoint (auth required)",
+      "item": [
+        {
+          "name": "Chat with Claude",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"\",\n  \"model\": \"claude-3-sonnet\",\n  \"system_prompt\": \"\",\n  \"async_mode\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/claude/chat/",
+              "host": ["{{base_url}}"],
+              "path": ["claude", "chat", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "description": "Notification management (auth required)",
+      "item": [
+        {
+          "name": "Create Notification",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/notifications/",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Unread Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/unread?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "unread"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Notification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/:notification_id",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", ":notification_id"],
+              "variable": [{ "key": "notification_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Delete Notification",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/:notification_id",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", ":notification_id"],
+              "variable": [{ "key": "notification_id", "value": "" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activities",
+      "description": "Activity feed management (auth required)",
+      "item": [
+        {
+          "name": "Get Activities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activities/?page=1&per_page=25&activity_type=&status=&is_read=&date_from=&date_to=",
+              "host": ["{{base_url}}"],
+              "path": ["activities", ""],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "25" },
+                { "key": "activity_type", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "is_read", "value": "" },
+                { "key": "date_from", "value": "" },
+                { "key": "date_to", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Unread Count",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activities/unread-count",
+              "host": ["{{base_url}}"],
+              "path": ["activities", "unread-count"]
+            }
+          }
+        },
+        {
+          "name": "Mark Activity as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activities/:activity_id/read",
+              "host": ["{{base_url}}"],
+              "path": ["activities", ":activity_id", "read"],
+              "variable": [{ "key": "activity_id", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Mark All Activities as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activities/mark-all-read",
+              "host": ["{{base_url}}"],
+              "path": ["activities", "mark-all-read"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project",
+      "description": "Project management (auth required)",
+      "item": [
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project/",
+              "host": ["{{base_url}}"],
+              "path": ["project", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Project by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project/id/:project_id",
+              "host": ["{{base_url}}"],
+              "path": ["project", "id", ":project_id"],
+              "variable": [{ "key": "project_id", "value": "{{project_id}}" }]
+            }
+          }
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domain\": \"example.com\",\n  \"name\": \"My Project\",\n  \"region\": \"us\",\n  \"language\": \"en\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/project/",
+              "host": ["{{base_url}}"],
+              "path": ["project", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domain\": \"example.com\",\n  \"competitors\": []\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/project/:project_id/update-project",
+              "host": ["{{base_url}}"],
+              "path": ["project", ":project_id", "update-project"],
+              "variable": [{ "key": "project_id", "value": "{{project_id}}" }]
+            }
+          }
+        },
+        {
+          "name": "Set Current Project",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project/:project_id/set-current-project",
+              "host": ["{{base_url}}"],
+              "path": ["project", ":project_id", "set-current-project"],
+              "variable": [{ "key": "project_id", "value": "{{project_id}}" }]
+            }
+          }
+        },
+        {
+          "name": "Get Active Addons",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project/:project_id/addons",
+              "host": ["{{base_url}}"],
+              "path": ["project", ":project_id", "addons"],
+              "variable": [{ "key": "project_id", "value": "{{project_id}}" }]
+            }
+          }
+        },
+        {
+          "name": "Re-validate Citations",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"region\": \"us\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/project/:project_id/validate",
+              "host": ["{{base_url}}"],
+              "path": ["project", ":project_id", "validate"],
+              "variable": [{ "key": "project_id", "value": "{{project_id}}" }]
+            }
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/project/:project_id",
+              "host": ["{{base_url}}"],
+              "path": ["project", ":project_id"],
+              "variable": [{ "key": "project_id", "value": "{{project_id}}" }]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
